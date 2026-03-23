@@ -1,16 +1,67 @@
-# React + Vite
+# 📌 專案名稱
+豬大仙的命理探險家俱樂部
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🔗 Demo：\
+https://biggie-yk.github.io/React-ZDX-Club-Booking/
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# 🚀 專案簡介
+打造一個協助傳統產業數位轉型的預約諮詢平台，\
+從前台到後端提供完整功能設計，實現可實際落地的產品原型。
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# 🛠️ 快速啟動
+```bash
+npm install
+npm run dev
+```
+<br>
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+ ✨ 主要功能:
+  - 線上預約系統
+  - 線上求籤功能
+  - 後台預約資料管理
+  - 卡片化資料呈現（提升可讀性與操作體驗）
+<br>
+
+⚙️ 技術實作:
+  - 使用 Axios 串接 RESTful API，實現前後端資料同步
+  - 透過 React Router 管理路由，提升頁面切換體驗
+  - 採用 React Hook Form 建立表單，整合驗證與錯誤提示
+  - 整合 FullCalendar 與 lunar-javascript 實現農民曆功能
+  - 結合 LottieFiles、Animate.css、SweetAlert2 強化求籤互動體驗
+  <br>
+
+🧰 技術棧:\
+  前端\
+  React\
+  Bootstrap\
+  <br>
+
+開發工具\
+  Vite\
+  <br>
+
+套件\
+  React Router\
+  React Hook Form\
+  Axios\
+  FullCalendar\
+lunar-javascript\
+LottieFiles\
+Animate.css\
+SweetAlert2
+
+# 🔗 後端服務（Backend API）
+此專案搭配後端 API 使用，提供完整資料與驗證機制。
+
+- 使用 JSON Server 建立 RESTful API  
+- 使用 JSON Server Auth 實作身份驗證機制  
+- 支援部署至 Zeabur 雲端平台  
+
+👉 後端 Repo：https://github.com/GavinWang57/ZDX-Club-Booking-server-zeabur

@@ -24,7 +24,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const checkLoginAndRole = async () => {
       const [authStatus, user] = await checkIsAuth();
-      if (!authStatus || user.role !== "admin") {
+      if (!authStatus || !["admin", "viewer"].includes(user.role)) {
         alert("您尚未登入或沒有權限訪問此頁面，請先登入以繼續使用預約功能。");
         navigate("/login");
       } else {
@@ -94,9 +94,20 @@ export default function AdminDashboard() {
           <div className="content bg-background-beige p-4">
             <div className="row g-4">
               {mainContent === "dashboard" && <Dashboard datas={datas} />}
-              {mainContent === "users" && <Users users={datas.users} />}
+              {mainContent === "users" && (
+                <Users users={datas.users} adminInfo={adminInfo} />
+              )}
               {mainContent === "bookings" && (
-                <Bookings bookings={datas.bookings} />
+                <Bookings
+                  bookings={datas.bookings}
+                  adminInfo={adminInfo}
+                  onUpdate={async () => {
+                    setLoading(true);
+                    const result = await fetchAllData();
+                    setDatas(result);
+                    setLoading(false);
+                  }}
+                />
               )}
               {mainContent === "bookingQuery" && (
                 <AppointmentQuery

@@ -27,9 +27,10 @@ const INITIAL_BOOKING_DATA = {
   remark: "",
 };
 
-export default function Bookings({ bookings, onUpdate }) {
+export default function Bookings({ bookings, adminInfo, onUpdate }) {
   const [currentBookingId, setCurrentBookingId] = useState(null);
   const [modalType, setModalType] = useState("create"); // "create" 或 "edit"
+  const isViewer = adminInfo?.role === "viewer";
 
   const {
     register,
@@ -132,6 +133,7 @@ export default function Bookings({ bookings, onUpdate }) {
               type="button"
               className="btn btn-primary px-4 py-2"
               onClick={() => openModal("create", INITIAL_BOOKING_DATA)}
+              disabled={isViewer}
             >
               <i className="bi bi-clock-history ME-2"></i> 新增預約
             </button>
@@ -198,27 +200,28 @@ export default function Bookings({ bookings, onUpdate }) {
                           <td>{remark}</td>
                           <td className="text-start">
                             <div className="btn-group">
-                              <a
-                                href="#"
+                              <button
+                                type="button"
                                 className="btn btn-outline-primary btn-sm"
-                                aria-current="page"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   openModal("edit", booking);
                                 }}
+                                disabled={isViewer}
                               >
                                 編輯
-                              </a>
-                              <a
-                                href="#"
+                              </button>
+                              <button
+                                type="button"
                                 className="btn btn-outline-danger btn-sm"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   handleDeleteBooking(id);
                                 }}
+                                disabled={isViewer}
                               >
                                 刪除
-                              </a>
+                              </button>
                             </div>
                           </td>
                         </tr>

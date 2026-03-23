@@ -52,7 +52,7 @@ export default function UserAuthCard({ userData, pageInfo }) {
                   {userData?.role === "admin" ? "代客預約" : "立即預約"}
                 </Link>
 
-                {userData?.role === "admin" && (
+                {(userData?.role === "admin" || userData?.role === "viewer") && (
                   <Link to="/admin-dashboard" className="btn btn-primary-200">
                     後台管理頁面
                   </Link>

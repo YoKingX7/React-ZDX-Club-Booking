@@ -10,10 +10,11 @@ const INITIAL_USER_DATA = {
   remark: "",
 };
 
-export default function Users({ users }) {
+export default function Users({ users, adminInfo }) {
   const [usersData, setUsersData] = useState(users);
   const [currentUserId, setCurrentUserId] = useState(null);
   const [modalType, setModalType] = useState("create"); // "create" 或 "edit"
+  const isViewer = adminInfo?.role === "viewer";
 
   const {
     register,
@@ -110,6 +111,7 @@ export default function Users({ users }) {
               type="button"
               className="btn btn-primary px-4 py-2"
               onClick={() => openModal("create", INITIAL_USER_DATA)}
+              disabled={isViewer}
             >
               新增使用者
             </button>
@@ -145,21 +147,25 @@ export default function Users({ users }) {
                             <div className="btn-group">
                               <a
                                 href="#"
-                                className="btn btn-outline-primary btn-sm"
+                                className={`btn btn-outline-primary btn-sm ${isViewer ? "disabled" : ""}`}
                                 aria-current="page"
                                 onClick={(e) => {
                                   e.preventDefault();
-                                  openModal("edit", user);
+                                  if (!isViewer) {
+                                    openModal("edit", user);
+                                  }
                                 }}
                               >
                                 編輯
                               </a>
                               <a
                                 href="#"
-                                className="btn btn-outline-danger btn-sm"
+                                className={`btn btn-outline-danger btn-sm ${isViewer ? "disabled" : ""}`}
                                 onClick={(e) => {
                                   e.preventDefault();
-                                  handleDeleteUser(id);
+                                  if (!isViewer) {
+                                    handleDeleteUser(id);
+                                  }
                                 }}
                               >
                                 刪除
@@ -302,6 +308,7 @@ export default function Users({ users }) {
                         <option value="user">一般使用者</option>
                         <option value="admin">管理員</option>
                         <option value="master">命理師</option>
+                        <option value="viewer">後台檢視者</option>
                       </select>
                       {errors.role && (
                         <div className="invalid-feedback">

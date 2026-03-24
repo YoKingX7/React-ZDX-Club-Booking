@@ -21,6 +21,10 @@ https://biggie-yk.github.io/React-ZDX-Club-Booking/
 ```bash
 npm install
 npm run dev
+
+後台帳號（可檢視）
+viewer@zdx.com
+viewer888
 ```
 <br>
 

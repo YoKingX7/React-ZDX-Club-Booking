@@ -54,9 +54,11 @@ export default function Footer() {
             <p className="text-center  fs-7 mb-12">
               09:00~22:00 / Mon-Sun (每月15號公休)
             </p>
-            <p className="text-center fs-7 mb-md-32 mb-0">
-              service@pigdaxian-service.com
-            </p>
+            <a href="mailto:service@pigdaxian-service.com">
+              <p className="text-center fs-7 mb-md-32 mb-0">
+                service@pigdaxian-service.com
+              </p>
+            </a>
             <h6 className="fs-7 mb-2 text-center fw-normal d-none d-md-block">
               付款方式
             </h6>
@@ -68,22 +70,20 @@ export default function Footer() {
           </div>
           <div className="px-36 flex-fill d-none d-md-block ">
             <p className="text-primary mb-12">訂閱電子報</p>
-            <a className="" href="mailto:">
-              <div className="d-flex align-items-center mb-2">
-                <div className=" border-end-0 p-11 ps-2 border border-primary">
-                  <img
-                    className="ic-mail"
-                    src="assets/images/footer/ic_mail.png"
-                    alt="icon mail"
-                  />
-                </div>
-                <input
-                  className="input-email border border-start-0 border-primary w-100 bg-transparent py-12 "
-                  type="email"
-                  placeholder="Enter Email"
+            <div className="d-flex align-items-center mb-2">
+              <div className=" border-end-0 p-11 ps-2 border border-primary">
+                <img
+                  className="ic-mail"
+                  src="assets/images/footer/ic_mail.png"
+                  alt="icon mail"
                 />
               </div>
-            </a>
+              <input
+                className="input-email border border-start-0 border-primary w-100 bg-transparent py-12 "
+                type="email"
+                placeholder="Enter Email"
+              />
+            </div>
             <button type="button" className="btn btn-primary rounded-0 mb-36">
               立即探索您專屬的服務
             </button>

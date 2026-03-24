@@ -82,6 +82,7 @@ export default function Draw() {
       icon: "info",
       confirmButtonColor: "rgba(134, 102, 84, 1)",
       confirmButtonText: "確認賜籤",
+      allowOutsideClick: false,
     }).then((result) => {
       if (result.isConfirmed) {
         handleTossingBlocks(true);
@@ -145,6 +146,7 @@ export default function Draw() {
           icon: "success",
           confirmButtonColor: "rgba(134, 102, 84, 1)",
           confirmButtonText: "開始求籤",
+          allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
             handleDrawPicks();
@@ -158,6 +160,7 @@ export default function Draw() {
           icon: "error",
           confirmButtonColor: "rgba(134, 102, 84, 1)",
           confirmButtonText: "擲杯",
+          allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
             handleTossingBlocks(false);
@@ -171,6 +174,7 @@ export default function Draw() {
           icon: "success",
           confirmButtonColor: "rgba(134, 102, 84, 1)",
           confirmButtonText: "前往解籤",
+          allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
             setHasThreeSuccess(true);
@@ -183,6 +187,7 @@ export default function Draw() {
           icon: "warning",
           confirmButtonColor: "rgba(134, 102, 84, 1)",
           confirmButtonText: "繼續擲杯",
+          allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
             handleTossingBlocks(true);
@@ -195,6 +200,7 @@ export default function Draw() {
           icon: "error",
           confirmButtonColor: "rgba(134, 102, 84, 1)",
           confirmButtonText: "開始求籤",
+          allowOutsideClick: false,
         }).then((result) => {
           if (result.isConfirmed) {
             handleDrawPicks();

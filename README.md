@@ -74,3 +74,9 @@ SweetAlert2
 - 支援部署至 Zeabur 雲端平台  
 
 👉 後端 Repo：https://github.com/GavinWang57/ZDX-Club-Booking-server-zeabur
+
+# 🪄專題設計稿
+[設計稿連結](https://www.figma.com/design/pB2xmhyotWGkC5hcuLhg4E/%E5%85%AD%E8%A7%92_%E8%B1%AC%E5%A4%A7%E4%BB%99%E7%9A%84%E5%91%BD%E7%90%86%E6%8E%A2%E9%9A%AA%E5%AE%B6%E4%BF%B1%E6%A8%82%E9%83%A8?node-id=0-1&t=RUoqtmkTa1Sge3sb-1)\
+設計稿由六角學院設計師團隊協作設計
+
+
